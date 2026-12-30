@@ -453,10 +453,11 @@ def handle_message(message):
     )
 
 
-def main():if not BALE_BOT_TOKEN:
-    raise SystemExit(
-        "متغیر محیطی BALE_BOT_TOKEN تنظیم نشده است."
-    )
+def main():
+    if not BALE_BOT_TOKEN:
+        raise SystemExit(
+            "متغیر محیطی BALE_BOT_TOKEN تنظیم نشده است."
+        )
 
     print("D-Cookie Bot is running...")
 
