@@ -28,7 +28,7 @@ import os
 # =========================
 
 BALE_BOT_TOKEN = os.getenv("BALE_BOT_TOKEN")
-
+ADMIN_CHAT_ID = os.getenv("ADMIN_CHAT_ID")
 # Bale Bot API base
 BALE_API_BASE = "https://tapi.bale.ai/bot"
 
@@ -291,6 +291,7 @@ def create_order(chat_id):
     state["tracking_code"] = code
     state["step"] = "menu"
 
+    # پیام به مشتری
     send_message(
         chat_id,
         f"🎉 سفارشت با موفقیت ثبت شد!\n\n"
@@ -299,16 +300,28 @@ def create_order(chat_id):
         main_keyboard(),
     )
 
-    # For now the order is printed to the terminal.
-    # Later you can add an admin chat ID and forward orders automatically.
-    print("\n========== NEW ORDER ==========")
-    print(f"Order: #{code}")
-    print(f"Customer: {state['name']}")
-    print(f"Phone: {state['phone']}")
-    print(f"Address: {state['address']}")
-    print(cart_text(state))
-    print("================================\n")
+    # متن سفارش برای ادمین
+    order_text = (
+        "🛍️ سفارش جدید D-Cookie\n\n"
+        f"🆔 کد سفارش: #{code}\n"
+        f"👤 نام: {state['name']}\n"
+        f"📱 تلفن: {state['phone']}\n"
+        f"📍 آدرس: {state['address']}\n\n"
+        "🍪 سفارش:\n"
+        f"{cart_text(state)}"
+    )
 
+    # ارسال سفارش به ادمین
+    if ADMIN_CHAT_ID:
+        send_message(
+            ADMIN_CHAT_ID,
+            order_text,
+        )
+
+    # نمایش سفارش در لاگ
+    print("\n========== NEW ORDER ==========")
+    print(order_text)
+    print("================================\n")
 
 def handle_message(message):
     if not message:
