@@ -22,12 +22,12 @@ IMPORTANT:
 
 import time
 import requests
-
+import os
 # =========================
 # SETTINGS
 # =========================
 
-BALE_BOT_TOKEN = "PASTE_YOUR_BALE_BOT_TOKEN_HERE"
+BALE_BOT_TOKEN = os.getenv("BALE_BOT_TOKEN")
 
 # Bale Bot API base
 BALE_API_BASE = "https://tapi.bale.ai/bot"
@@ -453,11 +453,10 @@ def handle_message(message):
     )
 
 
-def main():
-    if BALE_BOT_TOKEN == "PASTE_YOUR_BALE_BOT_TOKEN_HERE":
-        raise SystemExit(
-            "اول BALE_BOT_TOKEN را با توکن ربات خودت جایگزین کن."
-        )
+def main():if not BALE_BOT_TOKEN:
+    raise SystemExit(
+        "متغیر محیطی BALE_BOT_TOKEN تنظیم نشده است."
+    )
 
     print("D-Cookie Bot is running...")
 
