@@ -315,11 +315,13 @@ def handle_message(message):
         return
 
     chat = message.get("chat", {})
-    chat_id = chat.get("id")
-    text = message.get("text", "")
+chat_id = chat.get("id")
+text = message.get("text", "")
 
-    if chat_id is None:
-        return
+print("USER CHAT ID:", chat_id)
+
+if chat_id is None:
+    return
 
     state = user_state(chat_id)
 
